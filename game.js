@@ -67,7 +67,8 @@
   function setOverlay(title, message, visible = true) {
     elements.overlayTitle.textContent = title;
     elements.overlayMessage.textContent = message;
-    elements.overlay.hidden = !visible;
+    const blocksBoard = title !== "READY" && title !== "GAME OVER";
+    elements.overlay.hidden = !visible || !blocksBoard;
   }
 
   function startGame() {
