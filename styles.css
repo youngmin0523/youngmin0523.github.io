@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  --bg: #07100d;
+  --panel: #0d1c16;
+  --text: #d9f7e5;
+  --muted: #8bb49b;
+  --accent: #5cff9d;
+  --line: #1e4934;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+.site-header {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  position: sticky;
+  top: 0;
+  background: rgb(7 16 13 / 92%);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+.brand, nav a { text-decoration: none; }
+.brand { color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+nav { display: flex; gap: clamp(.8rem, 3vw, 2rem); }
+nav a { color: var(--muted); }
+nav a:hover, nav a:focus-visible { color: var(--accent); }
+
+main { margin: 0 auto; max-width:  seventyrem; max-width: 70rem; }
+.hero, .section { padding: clamp(4rem, 12vw, 9rem) clamp(1rem, 7vw, 6rem); }
+.hero { min-height: 70vh; display: grid; align-content: center; }
+.section { border-top: 1px solid var(--line); max-width: 52rem; }
+.eyebrow, .status { color: var(--accent); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2 { line-height: 1.1; margin: .5rem 0 1rem; }
+h1 { font-size: clamp(2.5rem, 8vw, 6rem); max-width: 11ch; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.intro, .section p:not(.eyebrow):not(.status) { color: var(--muted); font-size: clamp(1rem, 2vw, 1.25rem); max-width: 38rem; }
+.game-placeholder { background: var(--panel); }
+.status { margin-top: 2rem; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); padding: 2rem clamp(1rem, 7vw, 6rem); }
+
+@media (max-width: 40rem) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: .75rem; }
+  nav { flex-wrap: wrap; }
+  .hero { min-height: 62vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
