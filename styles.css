@@ -27,6 +27,14 @@ h3 { font-size: 1.4rem; }
 .section-copy { max-width: 40rem; }
 .muted { color: var(--muted); font-size: .9rem !important; }
 .info-card { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; }
+.profile-card { align-items: stretch; background: linear-gradient(135deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; margin-bottom: 1.5rem; overflow: hidden; }
+.profile-card-photo { display: block; height: 100%; min-height: 11rem; object-fit: cover; width: 100%; }
+.profile-card-body { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; }
+.profile-card-label { color: var(--accent) !important; font-size: .7rem !important; letter-spacing: .14em; margin: 0 0 .75rem !important; text-transform: uppercase; }
+.profile-card-body h3 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 .35rem; }
+.profile-card-role { color: var(--muted); margin: 0 0 1rem; }
+.profile-card-contact { color: var(--accent); font-size: .9rem; text-decoration: none; }
+.profile-card-contact:hover, .profile-card-contact:focus-visible { color: var(--accent-2); }
 .button { background: transparent; border: 1px solid var(--line); color: var(--text); cursor: pointer; display: inline-flex; font: inherit; gap: .6rem; justify-content: center; min-height: 2.8rem; padding: .7rem 1.1rem; text-decoration: none; }
 .button:hover, .button:focus-visible { border-color: var(--accent); color: var(--accent); }
 .button:disabled { cursor: not-allowed; opacity: .4; }
@@ -56,4 +64,5 @@ h3 { font-size: 1.4rem; }
 .site-footer a { text-decoration: none; }
 @media (max-width: 52rem) { .menu-toggle { background: transparent; border: 1px solid var(--line); color: var(--text); display: block; padding: .5rem .7rem; } nav { background: var(--panel); border: 1px solid var(--line); display: none; flex-direction: column; left: 1rem; padding: .8rem; position: absolute; right: 1rem; top: 4.2rem; } nav.is-open { display: flex; } .site-header { flex-wrap: wrap; } .hero-signal { display: none; } .game-layout { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) { .hero, .section { padding-bottom: 4rem; padding-top: 4rem; } .hero { min-height: 70vh; } .split-section { display: block; } .section-copy { margin-top: 2rem; } .site-footer { flex-direction: column; gap: .8rem; } }
+@media (max-width: 30rem) { .profile-card { grid-template-columns: 1fr; } .profile-card-photo { aspect-ratio: 1 / 1; min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

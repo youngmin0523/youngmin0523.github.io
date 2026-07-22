@@ -75,7 +75,7 @@
     if (!running) resetState();
     running = true;
     paused = false;
-    setOverlay("RUNNING", "데이터를 수집하는 중입니다.", false);
+  elements.overlay.hidden = true;
     elements.status.textContent = "게임 진행 중";
     elements.start.disabled = true;
     elements.pause.disabled = false;
@@ -91,7 +91,7 @@
       elements.status.textContent = "일시정지됨";
       elements.pause.textContent = "RESUME";
     } else {
-      setOverlay("RUNNING", "데이터를 수집하는 중입니다.", false);
+      elements.overlay.hidden = true;
       elements.status.textContent = "게임 진행 중";
       elements.pause.textContent = "PAUSE";
       if (timerId === null) timerId = window.setInterval(tick, tickRate);
