@@ -13,8 +13,7 @@
     left: { x: -1, y: 0 }, right: { x: 1, y: 0 }
   };
   const elements = {
-    overlay: document.querySelector("#game-overlay"), overlayTitle: document.querySelector("#overlay-title"),
-    overlayMessage: document.querySelector("#overlay-message"), status: document.querySelector("#game-status"),
+    status: document.querySelector("#game-status"),
     score: document.querySelector("#score"), highScore: document.querySelector("#high-score"),
     start: document.querySelector("#start-button"), pause: document.querySelector("#pause-button"), restart: document.querySelector("#restart-button")
   };
@@ -64,19 +63,11 @@
     elements.highScore.textContent = String(highScore);
   }
 
-  function setOverlay(title, message, visible = true) {
-    elements.overlayTitle.textContent = title;
-    elements.overlayMessage.textContent = message;
-    const blocksBoard = title !== "READY" && title !== "GAME OVER";
-    elements.overlay.hidden = !visible || !blocksBoard;
-  }
-
   function startGame() {
     if (running && !paused) return;
     if (!running) resetState();
     running = true;
     paused = false;
-  elements.overlay.hidden = true;
     elements.status.textContent = "게임 진행 중";
     elements.start.disabled = true;
     elements.pause.disabled = false;
@@ -88,11 +79,9 @@
     paused = !paused;
     if (paused) {
       clearTimer();
-      setOverlay("PAUSED", "PAUSE를 눌러 계속하세요.");
       elements.status.textContent = "일시정지됨";
       elements.pause.textContent = "RESUME";
     } else {
-      elements.overlay.hidden = true;
       elements.status.textContent = "게임 진행 중";
       elements.pause.textContent = "PAUSE";
       if (timerId === null) timerId = window.setInterval(tick, tickRate);
@@ -107,7 +96,6 @@
     elements.pause.disabled = true;
     elements.start.disabled = false;
     resetState();
-    setOverlay("READY", "START를 눌러 게임을 시작하세요.");
     elements.status.textContent = "게임 준비 완료";
   }
 
@@ -153,8 +141,7 @@
     paused = false;
     elements.pause.disabled = true;
     elements.start.disabled = false;
-    setOverlay("GAME OVER", `최종 점수 ${score}점 · RESTART로 재시작하세요.`);
-    elements.status.textContent = "게임 오버";
+    elements.status.textContent = `게임 오버 · 최종 점수 ${score}점 · RESTART로 재시작하세요.`;
     render();
   }
 
@@ -194,5 +181,5 @@
     if (event.key.toLowerCase() === "p") pauseGame();
   });
   resetState();
-  setOverlay("READY", "START를 눌러 게임을 시작하세요.");
+  elements.status.textContent = "게임 준비 완료 · START를 눌러 시작하세요.";
 })();

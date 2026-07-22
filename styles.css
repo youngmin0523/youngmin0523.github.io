@@ -44,9 +44,6 @@ h3 { font-size: 1.4rem; }
 .game-layout { align-items: start; display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); margin-top: 2.5rem; }
 .game-board-wrap { aspect-ratio: 1; background: #020805; border: 1px solid var(--line); max-width: 30rem; position: relative; width: 100%; }
 #game-canvas { display: block; height: 100%; image-rendering: pixelated; width: 100%; }
-.game-overlay { align-items: center; background: rgb(2 8 5 / 82%); display: flex; inset: 0; justify-content: center; flex-direction: column; gap: .5rem; padding: 1rem; position: absolute; text-align: center; }
-.game-overlay strong { color: var(--accent); font-size: clamp(1.5rem, 4vw, 3rem); letter-spacing: .1em; }
-.game-overlay span { color: var(--muted); font-size: .9rem; }
 .game-panel { background: var(--panel); border: 1px solid var(--line); padding: 1.25rem; }
 .score-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
 .score-grid div { border-left: 2px solid var(--accent); padding-left: .7rem; }
